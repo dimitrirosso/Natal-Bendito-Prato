@@ -68,16 +68,21 @@ test('kits catalog contains all 4 updated Christmas kits with exact prices and c
   ]);
 });
 
-test('individual dishes catalog contains all 16 dishes and consult-only Escondidinho', () => {
-  assert.equal(INDIVIDUAL_DISHES.length, 16);
+test('individual dishes catalog contains all 15 dishes, updated Escondidinho price, and 1 kg salads', () => {
+  assert.equal(INDIVIDUAL_DISHES.length, 15);
+  assert.equal(
+    INDIVIDUAL_DISHES.some((d) => d.name === 'Arroz'),
+    false,
+  );
 
   const escondidinho = INDIVIDUAL_DISHES.find(
     (d) => d.name === 'Escondidinho de Carne Seca',
   );
   assert.ok(escondidinho);
   assert.equal(escondidinho.portion, '1 kg');
-  assert.equal(escondidinho.priceDisplay, 'Consulte pelo WhatsApp');
-  assert.equal(escondidinho.isConsultPrice, true);
+  assert.equal(escondidinho.priceDisplay, 'R$ 99,90');
+  assert.equal(escondidinho.category, 'Acompanhamentos e massas');
+  assert.equal(escondidinho.isConsultPrice, undefined);
 
   const maminha = INDIVIDUAL_DISHES.find((d) => d.name === 'Maminha Assada');
   assert.ok(maminha);
@@ -91,21 +96,23 @@ test('individual dishes catalog contains all 16 dishes and consult-only Escondid
   assert.equal(biroBiro.portion, '700 g');
   assert.equal(biroBiro.priceDisplay, 'R$ 45,00');
 
+  const salads = INDIVIDUAL_DISHES.filter((d) => d.category === 'Saladas');
+  assert.equal(salads.length, 5);
+  for (const salad of salads) {
+    assert.equal(salad.portion, '1 kg');
+  }
+
   assert.equal(
     INDIVIDUAL_DISHES.filter((d) => d.category === 'Acompanhamentos e massas').length,
     7,
-  );
-  assert.equal(
-    INDIVIDUAL_DISHES.filter((d) => d.category === 'Saladas').length,
-    5,
   );
   assert.equal(
     INDIVIDUAL_DISHES.filter((d) => d.category === 'Carnes').length,
     3,
   );
   assert.equal(
-    INDIVIDUAL_DISHES.filter((d) => d.category === 'Especial').length,
-    1,
+    INDIVIDUAL_DISHES.filter((d) => (d.category as string) === 'Especial').length,
+    0,
   );
 });
 

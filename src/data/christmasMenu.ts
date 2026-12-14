@@ -15,8 +15,7 @@ export interface ChristmasKit {
 export type DishCategory =
   | 'Acompanhamentos e massas'
   | 'Saladas'
-  | 'Carnes'
-  | 'Especial';
+  | 'Carnes';
 
 export interface IndividualDish {
   id: string;
@@ -159,12 +158,6 @@ export const INDIVIDUAL_DISHES: IndividualDish[] = [
     category: 'Acompanhamentos e massas',
   },
   {
-    id: 'arroz',
-    name: 'Arroz',
-    priceDisplay: 'R$ 99,90',
-    category: 'Acompanhamentos e massas',
-  },
-  {
     id: 'pure-de-batata',
     name: 'Purê de Batata',
     portion: '1 kg',
@@ -196,32 +189,44 @@ export const INDIVIDUAL_DISHES: IndividualDish[] = [
     category: 'Acompanhamentos e massas',
   },
   {
+    id: 'escondidinho-carne-seca',
+    name: 'Escondidinho de Carne Seca',
+    portion: '1 kg',
+    priceDisplay: 'R$ 99,90',
+    category: 'Acompanhamentos e massas',
+  },
+  {
     id: 'saladas-tropicais-manga',
     name: 'Saladas Tropicais com Manga',
+    portion: '1 kg',
     priceDisplay: 'R$ 35,90',
     category: 'Saladas',
   },
   {
     id: 'saladas-folhas-tomate-cereja',
     name: 'Saladas de Folhas e Tomate Cereja',
+    portion: '1 kg',
     priceDisplay: 'R$ 35,90',
     category: 'Saladas',
   },
   {
     id: 'salada-macarrao-especial',
     name: 'Salada de Macarrão Especial',
+    portion: '1 kg',
     priceDisplay: 'R$ 45,90',
     category: 'Saladas',
   },
   {
     id: 'salpicao',
     name: 'Salpicão',
+    portion: '1 kg',
     priceDisplay: 'R$ 70,00',
     category: 'Saladas',
   },
   {
     id: 'salada-de-maionese',
     name: 'Salada de Maionese',
+    portion: '1 kg',
     priceDisplay: 'R$ 70,00',
     category: 'Saladas',
   },
@@ -243,14 +248,6 @@ export const INDIVIDUAL_DISHES: IndividualDish[] = [
     name: 'Pernil Suíno Assado',
     priceDisplay: 'R$ 130,00',
     category: 'Carnes',
-  },
-  {
-    id: 'escondidinho-carne-seca',
-    name: 'Escondidinho de Carne Seca',
-    portion: '1 kg',
-    priceDisplay: 'Consulte pelo WhatsApp',
-    isConsultPrice: true,
-    category: 'Especial',
   },
 ];
 

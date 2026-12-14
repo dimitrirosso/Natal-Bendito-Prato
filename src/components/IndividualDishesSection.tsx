@@ -5,12 +5,74 @@ import {
   buildDishesWhatsAppUrl,
 } from '../data/christmasMenu';
 
-const CATEGORY_SECTIONS: { key: DishCategory; title: string }[] = [
+const LEFT_COLUMN_CATEGORIES: { key: DishCategory; title: string }[] = [
   { key: 'Acompanhamentos e massas', title: 'Acompanhamentos e massas' },
+];
+
+const RIGHT_COLUMN_CATEGORIES: { key: DishCategory; title: string }[] = [
   { key: 'Saladas', title: 'Saladas' },
   { key: 'Carnes', title: 'Carnes' },
-  { key: 'Especial', title: 'Especial' },
 ];
+
+function DishCategoryBlock({
+  categoryKey,
+  title,
+}: {
+  categoryKey: DishCategory;
+  title: string;
+}) {
+  const dishes = INDIVIDUAL_DISHES.filter(
+    (dish) => dish.category === categoryKey,
+  );
+
+  return (
+    <div data-category={categoryKey}>
+      <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#193C2D] pb-3 mb-1 border-b border-[#762D32]/35">
+        {title}
+      </h3>
+
+      <ul className="divide-y divide-[#193C2D]/12">
+        {dishes.map((dish) => {
+          const labelWithPortion = dish.portion
+            ? `${dish.name} (${dish.portion})`
+            : dish.name;
+
+          return (
+            <li
+              key={dish.id}
+              className="flex items-baseline justify-between gap-4 py-3.5"
+            >
+              <span className="text-[15px] sm:text-base font-medium text-[#17261E] leading-snug">
+                {dish.name}
+                {dish.portion && (
+                  <span className="text-[#634536] font-normal">
+                    {' '}
+                    ({dish.portion})
+                  </span>
+                )}
+              </span>
+
+              {dish.isConsultPrice ? (
+                <a
+                  href={buildDishesWhatsAppUrl(labelWithPortion)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm sm:text-[15px] font-semibold text-[#762D32] underline underline-offset-4 hover:text-[#193C2D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
+                >
+                  {dish.priceDisplay}
+                </a>
+              ) : (
+                <span className="text-[15px] sm:text-base font-bold text-[#762D32] tabular-nums whitespace-nowrap shrink-0">
+                  {dish.priceDisplay}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 export function IndividualDishesSection() {
   return (
@@ -36,59 +98,25 @@ export function IndividualDishesSection() {
 
         {/* Classic restaurant-style two-column menu sheet */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-10 items-start">
-          {CATEGORY_SECTIONS.map((section) => {
-            const dishes = INDIVIDUAL_DISHES.filter(
-              (dish) => dish.category === section.key,
-            );
+          <div className="space-y-10">
+            {LEFT_COLUMN_CATEGORIES.map((section) => (
+              <DishCategoryBlock
+                key={section.key}
+                categoryKey={section.key}
+                title={section.title}
+              />
+            ))}
+          </div>
 
-            return (
-              <div key={section.key} data-category={section.key}>
-                <h3 className="font-serif text-xl sm:text-2xl font-semibold text-[#193C2D] pb-3 mb-1 border-b border-[#762D32]/35">
-                  {section.title}
-                </h3>
-
-                <ul className="divide-y divide-[#193C2D]/12">
-                  {dishes.map((dish) => {
-                    const labelWithPortion = dish.portion
-                      ? `${dish.name} (${dish.portion})`
-                      : dish.name;
-
-                    return (
-                      <li
-                        key={dish.id}
-                        className="flex items-baseline justify-between gap-4 py-3.5"
-                      >
-                        <span className="text-[15px] sm:text-base font-medium text-[#17261E] leading-snug">
-                          {dish.name}
-                          {dish.portion && (
-                            <span className="text-[#634536] font-normal">
-                              {' '}
-                              ({dish.portion})
-                            </span>
-                          )}
-                        </span>
-
-                        {dish.isConsultPrice ? (
-                          <a
-                            href={buildDishesWhatsAppUrl(labelWithPortion)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-sm sm:text-[15px] font-semibold text-[#762D32] underline underline-offset-4 hover:text-[#193C2D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
-                          >
-                            {dish.priceDisplay}
-                          </a>
-                        ) : (
-                          <span className="text-[15px] sm:text-base font-bold text-[#762D32] tabular-nums whitespace-nowrap shrink-0">
-                            {dish.priceDisplay}
-                          </span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            );
-          })}
+          <div className="space-y-10">
+            {RIGHT_COLUMN_CATEGORIES.map((section) => (
+              <DishCategoryBlock
+                key={section.key}
+                categoryKey={section.key}
+                title={section.title}
+              />
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 pt-7 border-t border-[#193C2D]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
