@@ -2,81 +2,150 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CAMPAIGN_INFO,
-  CHRISTMAS_DINNERS,
-  CHRISTMAS_KITS,
+  CHRISTMAS_KITS_MENU,
+  DESSERTS,
+  DESSERTS_PRICE_DISPLAY,
+  INDIVIDUAL_DISHES,
+  ORDERING_RULES,
   buildWhatsAppUrl,
-  getDinnerById,
-  getDinnersByGuestCapacity,
 } from './christmasMenu';
 
-test('catalog contains all 4 required dinners with exact yields, prices, and weights', () => {
-  assert.equal(CHRISTMAS_DINNERS.length, 4);
+test('kits catalog contains all 4 updated Christmas kits with exact prices and compositions', () => {
+  assert.equal(CHRISTMAS_KITS_MENU.length, 4);
 
-  const peru639 = getDinnerById('peru-639');
-  assert.equal(peru639.name, 'Ceia Peru 639');
-  assert.equal(peru639.servingsLabel, '5 pessoas');
-  assert.equal(peru639.priceDisplay, 'R$ 1.890,00');
-  assert.equal(peru639.approxWeight, '4,5 kg');
-  assert.equal(peru639.items.length, 7);
+  const [ceia1, ceia2, ceia3, ceia4] = CHRISTMAS_KITS_MENU;
 
-  const cheesecake = peru639.items.find((item) =>
-    item.name.includes('Cheesecake de Frutas Vermelhas'),
-  );
-  assert.ok(cheesecake);
-  assert.equal(cheesecake.weightOrPortion, undefined);
-  assert.equal(cheesecake.details, undefined);
+  assert.equal(ceia1.codeLabel, 'Ceia 1');
+  assert.equal(ceia1.subtitleLabel, 'Kit Especial');
+  assert.equal(ceia1.priceDisplay, 'R$ 219,90');
+  assert.deepEqual(ceia1.items, [
+    '500 g de Carne Assada',
+    '350 g de Arroz Natalino ou Agrega',
+    '250 g de Farofa Especial',
+    '350 g de Salpicão',
+    '350 g de Maionese',
+  ]);
 
-  const familia = getDinnerById('familia');
-  assert.equal(familia.name, 'Ceia Família');
-  assert.equal(familia.servingsLabel, '4 a 6 pessoas');
-  assert.equal(familia.priceShortDisplay, 'R$ 499 a R$ 599');
-  assert.equal(familia.approxWeight, '4,5 kg');
-  assert.equal(familia.items.length, 6);
+  assert.equal(ceia2.codeLabel, 'Ceia 2');
+  assert.equal(ceia2.subtitleLabel, 'Para 4 a 6 pessoas');
+  assert.equal(ceia2.priceDisplay, 'R$ 429,90');
+  assert.deepEqual(ceia2.items, [
+    '700 g de Arroz Natalino',
+    '500 g de Farofa Especial',
+    '700 g de Salpicão',
+    '1 kg de Carne à Escolha',
+    '700 g de Maionese',
+    '1 Sobremesa',
+  ]);
 
-  const especial = getDinnerById('especial');
-  assert.equal(especial.name, 'Ceia Especial');
-  assert.equal(especial.servingsLabel, '8 a 10 pessoas');
-  assert.equal(especial.priceShortDisplay, 'R$ 749 a R$ 899');
-  assert.equal(especial.approxWeight, '7,2 kg');
-  assert.equal(especial.items.length, 6);
+  assert.equal(ceia3.codeLabel, 'Ceia 3');
+  assert.equal(ceia3.subtitleLabel, 'Para 8 a 10 pessoas');
+  assert.equal(ceia3.priceDisplay, 'R$ 749,90');
+  assert.deepEqual(ceia3.items, [
+    '1 Peru (aprox. 5 kg)',
+    '1 Sobremesa',
+    '1 kg de Salpicão',
+    '700 g de Maionese',
+    '700 g de Farofa',
+    '1 kg de Arroz Natalino',
+    '500 g de Sobremesa (à escolha)',
+  ]);
 
-  const premium = getDinnerById('premium');
-  assert.equal(premium.name, 'Ceia Premium');
-  assert.equal(premium.servingsLabel, '12 a 15 pessoas');
-  assert.equal(premium.priceShortDisplay, 'R$ 1.299 a R$ 1.599');
-  assert.equal(premium.approxWeight, '14,5 kg');
-  assert.match(premium.weightNote ?? '', /antes de assar/i);
-  assert.equal(premium.items.length, 7);
+  assert.equal(ceia4.codeLabel, 'Ceia 4');
+  assert.equal(ceia4.subtitleLabel, 'Para 12 a 14 pessoas');
+  assert.equal(ceia4.priceDisplay, 'R$ 1.299,00');
+  assert.deepEqual(ceia4.items, [
+    '1,5 kg de Arroz Natalino',
+    '1 kg de Farofa',
+    '1,5 kg de Maionese',
+    '1,5 kg de Salpicão',
+    '1 Peru (aprox. 5 kg)',
+    '2 kg de Outra Carne',
+    '2 Tipos de Sobremesas',
+  ]);
 });
 
-test('kits filter includes exactly Familia, Especial, and Premium with distinct images', () => {
-  assert.equal(CHRISTMAS_KITS.length, 3);
+test('individual dishes catalog contains all 16 dishes and consult-only Escondidinho', () => {
+  assert.equal(INDIVIDUAL_DISHES.length, 16);
+
+  const escondidinho = INDIVIDUAL_DISHES.find(
+    (d) => d.name === 'Escondidinho de Carne Seca',
+  );
+  assert.ok(escondidinho);
+  assert.equal(escondidinho.portion, '1 kg');
+  assert.equal(escondidinho.priceDisplay, 'Consulte pelo WhatsApp');
+  assert.equal(escondidinho.isConsultPrice, true);
+
+  const maminha = INDIVIDUAL_DISHES.find((d) => d.name === 'Maminha Assada');
+  assert.ok(maminha);
+  assert.equal(maminha.portion, '1 kg');
+  assert.equal(maminha.priceDisplay, 'R$ 170,00');
+
+  const biroBiro = INDIVIDUAL_DISHES.find(
+    (d) => d.name === 'Biro Biro ou Arroz Colorido',
+  );
+  assert.ok(biroBiro);
+  assert.equal(biroBiro.portion, '700 g');
+  assert.equal(biroBiro.priceDisplay, 'R$ 45,00');
+
+  assert.equal(
+    INDIVIDUAL_DISHES.filter((d) => d.category === 'Acompanhamentos e massas').length,
+    7,
+  );
+  assert.equal(
+    INDIVIDUAL_DISHES.filter((d) => d.category === 'Saladas').length,
+    5,
+  );
+  assert.equal(
+    INDIVIDUAL_DISHES.filter((d) => d.category === 'Carnes').length,
+    3,
+  );
+  assert.equal(
+    INDIVIDUAL_DISHES.filter((d) => d.category === 'Especial').length,
+    1,
+  );
+});
+
+test('desserts catalog contains all 8 desserts at R$ 105,00 each', () => {
+  assert.equal(DESSERTS.length, 8);
+  assert.equal(DESSERTS_PRICE_DISPLAY, 'R$ 105,00');
   assert.deepEqual(
-    CHRISTMAS_KITS.map((k) => k.id),
-    ['familia', 'especial', 'premium'],
+    DESSERTS.map((d) => d.name),
+    [
+      'Torta de Nata',
+      'Pudim de Leite',
+      'Pavê de Chocolate',
+      'Bombom de Uva',
+      'Torta de Morango',
+      'Manjar de Coco',
+      'Torta de Limão',
+      'Morogonoffe',
+    ],
   );
-
-  const allImages = new Set(CHRISTMAS_DINNERS.map((d) => d.imageSrc));
-  assert.equal(allImages.size, 4);
+  for (const dessert of DESSERTS) {
+    assert.equal(dessert.priceDisplay, 'R$ 105,00');
+  }
 });
 
-test('guest capacity ordering sorts from 4 a 6 pessoas through 12 a 15 pessoas', () => {
-  const ordered = getDinnersByGuestCapacity();
-  assert.deepEqual(
-    ordered.map((d) => d.servingsLabel),
-    ['4 a 6 pessoas', '5 pessoas', '8 a 10 pessoas', '12 a 15 pessoas'],
-  );
-});
-
-test('campaign conversion URLs and WhatsApp message encoding match requirements', () => {
-  assert.equal(CAMPAIGN_INFO.orderUrl, 'https://www.leiteria639.com.br');
-  assert.equal(CAMPAIGN_INFO.orderDeadline, '17 de dezembro');
-  assert.equal(CAMPAIGN_INFO.pickupAddress, 'Rua Venâncio Aires, 946');
+test('ordering rules, dates, and WhatsApp URLs preserve official contact and exact rules', () => {
+  assert.equal(CAMPAIGN_INFO.orderDeadline, '22 de dezembro');
+  assert.equal(CAMPAIGN_INFO.pickupDate, '24 de dezembro');
+  assert.equal(CAMPAIGN_INFO.pickupDeadlineTime, 'até as 14h');
+  assert.equal(CAMPAIGN_INFO.whatsappNumberDisplay, '(51) 99783-8173');
+  assert.equal(CAMPAIGN_INFO.whatsappBaseUrl, 'https://wa.me/5551997838173');
+  assert.equal(ORDERING_RULES.payment.length, 3);
+  assert.equal(ORDERING_RULES.deadline.length, 2);
+  assert.equal(ORDERING_RULES.pickup.length, 2);
 
   const defaultWa = buildWhatsAppUrl();
-  assert.ok(defaultWa.startsWith('https://wa.me/5551997838173?text='));
-  assert.ok(decodeURIComponent(defaultWa).includes(CAMPAIGN_INFO.whatsappDefaultMessage));
+  assert.equal(
+    defaultWa,
+    `https://wa.me/5551997838173?text=${encodeURIComponent(
+      'Olá! Conheci o Natal Bendito Prato pelo site e gostaria de mais informações sobre as encomendas de Natal.',
+    )}`,
+  );
 
-  const contextualWa = buildWhatsAppUrl('Ceia Especial');
-  assert.ok(decodeURIComponent(contextualWa).includes('Ceia Especial'));
+  const itemWa = buildWhatsAppUrl('Ceia 1 — Kit Especial');
+  assert.ok(itemWa.startsWith('https://wa.me/5551997838173?text='));
+  assert.ok(decodeURIComponent(itemWa).includes('Ceia 1 — Kit Especial'));
 });

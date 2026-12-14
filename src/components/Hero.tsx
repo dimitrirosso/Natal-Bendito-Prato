@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { CAMPAIGN_INFO, HERO_IMAGE } from '../data/christmasMenu';
+import { ArrowDown, MessageCircle } from 'lucide-react';
+import { CAMPAIGN_INFO, HERO_IMAGE, buildWhatsAppUrl } from '../data/christmasMenu';
 import { ResilientImage } from './ResilientImage';
 
 export function Hero() {
@@ -63,13 +63,13 @@ export function Hero() {
               </a>
 
               <a
-                href={CAMPAIGN_INFO.orderUrl}
+                href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm sm:text-[15px] font-bold uppercase tracking-[0.08em] border-2 border-[#C5A36A]/85 text-[#FFFFFF] hover:bg-[#FFFFFF]/12 transition-colors duration-200 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A]"
               >
-                <span>Faça sua encomenda</span>
-                <ArrowUpRight className="w-4 h-4 text-[#C5A36A]" aria-hidden="true" />
+                <MessageCircle className="w-4 h-4 text-[#C5A36A]" aria-hidden="true" />
+                <span>Encomendar pelo WhatsApp</span>
               </a>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function Hero() {
       <div className="relative z-10 border-t border-[#C5A36A]/30 bg-[#531F23]/95">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-[#F7F0E5]/90">
           <p className="tracking-wide">
-            Quatro opções exclusivas para receber de 4 a 15 pessoas · Retirada na Rua Venâncio Aires, 946 ou tele-entrega
+            Kits de ceia, pratos individuais e sobremesas · Retirada dia {CAMPAIGN_INFO.pickupDate} {CAMPAIGN_INFO.pickupDeadlineTime} na {CAMPAIGN_INFO.pickupAddress}
           </p>
           <p className="text-[#C5A36A] font-medium shrink-0">
             Imagens ilustrativas

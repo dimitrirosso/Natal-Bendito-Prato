@@ -24,27 +24,22 @@ export function Footer() {
             <ul className="space-y-2.5 text-[15px] text-[#F7F0E5]/90">
               <li>
                 <a href="#ceias" className="hover:text-[#FFFFFF] transition-colors">
-                  Nossas Ceias
+                  Kits de Ceia
                 </a>
               </li>
               <li>
-                <a href="#kits" className="hover:text-[#FFFFFF] transition-colors">
-                  Kits de Natal
+                <a href="#pratos" className="hover:text-[#FFFFFF] transition-colors">
+                  Pratos Individuais
                 </a>
               </li>
               <li>
-                <a href="#detalhes" className="hover:text-[#FFFFFF] transition-colors">
-                  Composição Detalhada
-                </a>
-              </li>
-              <li>
-                <a href="#tamanhos" className="hover:text-[#FFFFFF] transition-colors">
-                  Ceia por Convidados
+                <a href="#sobremesas" className="hover:text-[#FFFFFF] transition-colors">
+                  Sobremesas
                 </a>
               </li>
               <li>
                 <a href="#encomendas" className="hover:text-[#FFFFFF] transition-colors">
-                  Como Encomendar
+                  Como Funciona Sua Encomenda
                 </a>
               </li>
             </ul>
@@ -52,20 +47,9 @@ export function Footer() {
 
           <div className="md:col-span-4">
             <h3 className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#C5A36A] mb-4">
-              Encomendas &amp; Atendimento
+              Encomendas &amp; Retirada
             </h3>
             <ul className="space-y-2.5 text-[15px] text-[#F7F0E5]/90">
-              <li>
-                Site oficial:{' '}
-                <a
-                  href={CAMPAIGN_INFO.orderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#FFFFFF] underline underline-offset-4 hover:text-[#C5A36A] transition-colors"
-                >
-                  www.leiteria639.com.br
-                </a>
-              </li>
               <li>
                 WhatsApp:{' '}
                 <a
@@ -77,8 +61,13 @@ export function Footer() {
                   {CAMPAIGN_INFO.whatsappNumberDisplay}
                 </a>
               </li>
-              <li>Retirada: {CAMPAIGN_INFO.pickupAddress}, {CAMPAIGN_INFO.city}</li>
-              <li>Tele-entrega: cálculo por CEP no site oficial de encomendas</li>
+              <li>
+                Retirada: dia {CAMPAIGN_INFO.pickupDate}, {CAMPAIGN_INFO.pickupDeadlineTime}
+              </li>
+              <li>
+                Endereço: {CAMPAIGN_INFO.pickupAddress}, {CAMPAIGN_INFO.city}
+              </li>
+              <li>Reserva: sinal de 50% no pedido e 50% na retirada</li>
             </ul>
           </div>
         </div>

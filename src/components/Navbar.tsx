@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { CAMPAIGN_INFO } from '../data/christmasMenu';
+import { CAMPAIGN_INFO, buildWhatsAppUrl } from '../data/christmasMenu';
 
 const NAV_LINKS = [
-  { href: '#ceias', label: 'Ceias' },
-  { href: '#kits', label: 'Kits' },
-  { href: '#detalhes', label: 'Detalhes' },
-  { href: '#tamanhos', label: 'Tamanhos' },
+  { href: '#ceias', label: 'Kits de Ceia' },
+  { href: '#pratos', label: 'Pratos' },
+  { href: '#sobremesas', label: 'Sobremesas' },
   { href: '#encomendas', label: 'Encomendas' },
 ];
 
@@ -40,7 +39,7 @@ export function Navbar() {
         {/* Zone 3: Single primary action + mobile drawer trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <a
-            href={CAMPAIGN_INFO.orderUrl}
+            href={buildWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.08em] bg-[#193C2D] text-[#FFFFFF] hover:bg-[#112A1F] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
@@ -79,13 +78,13 @@ export function Navbar() {
               </a>
             ))}
             <a
-              href={CAMPAIGN_INFO.orderUrl}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
               className="mt-4 inline-flex items-center justify-center w-full py-3.5 px-5 text-xs font-semibold uppercase tracking-[0.1em] bg-[#762D32] text-[#FFFFFF] hover:bg-[#5E2226] transition-colors"
             >
-              Faça sua encomenda
+              Encomendar pelo WhatsApp
             </a>
           </nav>
         </div>
