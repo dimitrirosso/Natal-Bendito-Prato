@@ -27,7 +27,7 @@ export function ResilientImage({
       >
         <UtensilsCrossed className="w-8 h-8 text-[#C5A36A] mb-3 opacity-80" aria-hidden="true" />
         <span className="font-serif text-lg tracking-wide text-[#F7F0E5]">
-          {fallbackTitle ?? 'Natal Bendito Prato'}
+          {fallbackTitle ?? 'Bendito Natal'}
         </span>
       </div>
     );

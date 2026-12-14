@@ -28,7 +28,7 @@ export interface ChristmasDinner {
 }
 
 export const CAMPAIGN_INFO = {
-  brandName: 'Natal Bendito Prato',
+  brandName: 'Bendito Natal',
   restaurantName: 'Bendito Prato',
   city: 'Cachoeirinha, RS',
   concept: 'Um Natal ainda mais especial começa à mesa.',
@@ -40,7 +40,7 @@ export const CAMPAIGN_INFO = {
     'Olá! Conheci as ceias de Natal do Bendito Prato pelo site e gostaria de tirar algumas dúvidas sobre as encomendas.',
   pickupAddress: 'Rua Venâncio Aires, 946',
   illustrativeNote:
-    'Imagens meramente ilustrativas produzidas para a campanha editorial Natal Bendito Prato.',
+    'Imagens meramente ilustrativas produzidas para a campanha editorial Bendito Natal.',
 } as const;
 
 export const HERO_IMAGE = {

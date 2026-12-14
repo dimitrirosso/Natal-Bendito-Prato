@@ -19,7 +19,7 @@ export function Navbar() {
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#inicio"
-          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#193C2D] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#762D32]"
+          className="font-serif text-xl sm:text-[1.35rem] font-bold tracking-tight text-[#193C2D] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#762D32]"
         >
           {CAMPAIGN_INFO.brandName}
         </a>
@@ -30,7 +30,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#634536] hover:text-[#193C2D] transition-colors duration-200 underline-offset-6 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#762D32]"
+              className="text-[15px] font-medium text-[#634536] hover:text-[#193C2D] transition-colors duration-200 underline-offset-6 hover:underline whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#762D32]"
             >
               {link.label}
             </a>
@@ -43,7 +43,7 @@ export function Navbar() {
             href={CAMPAIGN_INFO.orderUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.08em] bg-[#193C2D] text-[#FFFFFF] hover:bg-[#112A1F] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-bold uppercase tracking-[0.08em] bg-[#193C2D] text-[#FFFFFF] hover:bg-[#112A1F] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
           >
             Encomendar
           </a>
