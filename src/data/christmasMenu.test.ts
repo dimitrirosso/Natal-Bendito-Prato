@@ -7,6 +7,9 @@ import {
   DESSERTS_PRICE_DISPLAY,
   INDIVIDUAL_DISHES,
   ORDERING_RULES,
+  buildDessertsWhatsAppUrl,
+  buildDishesWhatsAppUrl,
+  buildKitWhatsAppUrl,
   buildWhatsAppUrl,
 } from './christmasMenu';
 
@@ -131,21 +134,51 @@ test('ordering rules, dates, and WhatsApp URLs preserve official contact and exa
   assert.equal(CAMPAIGN_INFO.orderDeadline, '22 de dezembro');
   assert.equal(CAMPAIGN_INFO.pickupDate, '24 de dezembro');
   assert.equal(CAMPAIGN_INFO.pickupDeadlineTime, 'até as 14h');
-  assert.equal(CAMPAIGN_INFO.whatsappNumberDisplay, '(51) 99783-8173');
-  assert.equal(CAMPAIGN_INFO.whatsappBaseUrl, 'https://wa.me/5551997838173');
+  assert.equal(CAMPAIGN_INFO.whatsappNumberDisplay, '(51) 98928-5232');
+  assert.equal(CAMPAIGN_INFO.whatsappBaseUrl, 'https://wa.me/5551989285232');
   assert.equal(ORDERING_RULES.payment.length, 3);
   assert.equal(ORDERING_RULES.deadline.length, 2);
   assert.equal(ORDERING_RULES.pickup.length, 2);
 
+  const serializedCatalog = JSON.stringify({
+    CAMPAIGN_INFO,
+    CHRISTMAS_KITS_MENU,
+    INDIVIDUAL_DISHES,
+    DESSERTS,
+  }).toLowerCase();
+  assert.equal(serializedCatalog.includes('leiteria'), false);
+  assert.equal(serializedCatalog.includes('639'), false);
+  assert.equal(serializedCatalog.includes('99783'), false);
+
   const defaultWa = buildWhatsAppUrl();
   assert.equal(
     defaultWa,
-    `https://wa.me/5551997838173?text=${encodeURIComponent(
-      'Olá! Conheci o Natal Bendito Prato pelo site e gostaria de mais informações sobre as encomendas de Natal.',
+    `https://wa.me/5551989285232?text=${encodeURIComponent(
+      'Olá! Conheci o Bendito Prato pelo site e gostaria de informações sobre as encomendas de Natal.',
     )}`,
   );
 
-  const itemWa = buildWhatsAppUrl('Ceia 1 — Kit Especial');
-  assert.ok(itemWa.startsWith('https://wa.me/5551997838173?text='));
-  assert.ok(decodeURIComponent(itemWa).includes('Ceia 1 — Kit Especial'));
+  const kitWa = buildKitWhatsAppUrl('Ceia 1 — Kit Especial');
+  assert.ok(kitWa.startsWith('https://wa.me/5551989285232?text='));
+  assert.ok(decodeURIComponent(kitWa).includes('Ceia 1 — Kit Especial'));
+
+  const dishesWa = buildDishesWhatsAppUrl();
+  assert.equal(
+    dishesWa,
+    `https://wa.me/5551989285232?text=${encodeURIComponent(
+      'Olá! Gostaria de fazer uma encomenda de pratos individuais do Bendito Prato.',
+    )}`,
+  );
+
+  const escondidinhoWa = buildDishesWhatsAppUrl('Escondidinho de Carne Seca (1 kg)');
+  assert.ok(escondidinhoWa.startsWith('https://wa.me/5551989285232?text='));
+  assert.ok(decodeURIComponent(escondidinhoWa).includes('Escondidinho de Carne Seca (1 kg)'));
+
+  const dessertsWa = buildDessertsWhatsAppUrl();
+  assert.equal(
+    dessertsWa,
+    `https://wa.me/5551989285232?text=${encodeURIComponent(
+      'Olá! Gostaria de informações sobre as sobremesas do Bendito Prato.',
+    )}`,
+  );
 });

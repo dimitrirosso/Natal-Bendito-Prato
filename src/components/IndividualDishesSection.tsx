@@ -2,7 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import {
   DishCategory,
   INDIVIDUAL_DISHES,
-  buildWhatsAppUrl,
+  buildDishesWhatsAppUrl,
 } from '../data/christmasMenu';
 
 const CATEGORY_SECTIONS: { key: DishCategory; title: string }[] = [
@@ -70,7 +70,7 @@ export function IndividualDishesSection() {
 
                         {dish.isConsultPrice ? (
                           <a
-                            href={buildWhatsAppUrl(labelWithPortion)}
+                            href={buildDishesWhatsAppUrl(labelWithPortion)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="text-sm sm:text-[15px] font-semibold text-[#762D32] underline underline-offset-4 hover:text-[#193C2D] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"
@@ -96,7 +96,7 @@ export function IndividualDishesSection() {
             Monte sua seleção de pratos individuais e faça seu pedido diretamente pelo atendimento.
           </p>
           <a
-            href={buildWhatsAppUrl('Pratos Individuais')}
+            href={buildDishesWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[13px] sm:text-sm font-bold uppercase tracking-[0.08em] bg-[#193C2D] text-[#FFFFFF] hover:bg-[#112A1F] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#762D32]"

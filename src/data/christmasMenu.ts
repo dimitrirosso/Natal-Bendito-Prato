@@ -34,11 +34,15 @@ export interface DessertItem {
 }
 
 export const WHATSAPP_CONFIG = {
-  phoneRaw: '5551997838173',
-  phoneDisplay: '(51) 99783-8173',
-  baseUrl: 'https://wa.me/5551997838173',
+  phoneRaw: '5551989285232',
+  phoneDisplay: '(51) 98928-5232',
+  baseUrl: 'https://wa.me/5551989285232',
   defaultMessage:
-    'Olá! Conheci o Natal Bendito Prato pelo site e gostaria de mais informações sobre as encomendas de Natal.',
+    'Olá! Conheci o Bendito Prato pelo site e gostaria de informações sobre as encomendas de Natal.',
+  dishesMessage:
+    'Olá! Gostaria de fazer uma encomenda de pratos individuais do Bendito Prato.',
+  dessertsMessage:
+    'Olá! Gostaria de informações sobre as sobremesas do Bendito Prato.',
 } as const;
 
 export const CAMPAIGN_INFO = {
@@ -111,7 +115,7 @@ export const CHRISTMAS_KITS_MENU: ChristmasKit[] = [
     name: 'Ceia 3 — Para 8 a 10 pessoas',
     priceDisplay: 'R$ 749,90',
     servingsLabel: 'Para 8 a 10 pessoas',
-    imageSrc: '/src/assets/images/dinner_peru_639_1797205919549.jpg',
+    imageSrc: '/src/assets/images/dinner_ceia_3_kit.jpg',
     imageAlt:
       'Imagem ilustrativa de ceia natalina com peru assado dourado, acompanhamentos festivos e sobremesa',
     items: [
@@ -281,10 +285,25 @@ export const ORDERING_RULES = {
 
 export function buildWhatsAppMessage(itemName?: string): string {
   return itemName
-    ? `Olá! Conheci o Natal Bendito Prato pelo site e gostaria de informações sobre: ${itemName}.`
+    ? `Olá! Conheci o Bendito Prato pelo site e gostaria de informações sobre as encomendas de Natal — ${itemName}.`
     : WHATSAPP_CONFIG.defaultMessage;
 }
 
 export function buildWhatsAppUrl(itemName?: string): string {
   return `${WHATSAPP_CONFIG.baseUrl}?text=${encodeURIComponent(buildWhatsAppMessage(itemName))}`;
+}
+
+export function buildKitWhatsAppUrl(kitName: string): string {
+  return buildWhatsAppUrl(kitName);
+}
+
+export function buildDishesWhatsAppUrl(dishName?: string): string {
+  const message = dishName
+    ? `Olá! Gostaria de fazer uma encomenda de pratos individuais do Bendito Prato: ${dishName}.`
+    : WHATSAPP_CONFIG.dishesMessage;
+  return `${WHATSAPP_CONFIG.baseUrl}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildDessertsWhatsAppUrl(): string {
+  return `${WHATSAPP_CONFIG.baseUrl}?text=${encodeURIComponent(WHATSAPP_CONFIG.dessertsMessage)}`;
 }

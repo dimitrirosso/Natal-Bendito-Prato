@@ -2,7 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import {
   DESSERTS,
   DESSERTS_PRICE_DISPLAY,
-  buildWhatsAppUrl,
+  buildDessertsWhatsAppUrl,
 } from '../data/christmasMenu';
 
 export function DessertsSection() {
@@ -53,7 +53,7 @@ export function DessertsSection() {
             .
           </p>
           <a
-            href={buildWhatsAppUrl('Sobremesas (R$ 105,00 cada)')}
+            href={buildDessertsWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[13px] sm:text-sm font-bold uppercase tracking-[0.08em] bg-[#C5A36A] text-[#112A1F] hover:bg-[#d4b680] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5A36A]"

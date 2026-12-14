@@ -1,5 +1,5 @@
 import { Check, MessageCircle } from 'lucide-react';
-import { ChristmasKit, buildWhatsAppUrl } from '../data/christmasMenu';
+import { ChristmasKit, buildKitWhatsAppUrl } from '../data/christmasMenu';
 import { ResilientImage } from './ResilientImage';
 
 interface DinnerCardProps {
@@ -52,7 +52,7 @@ export function DinnerCard({ kit }: DinnerCardProps) {
 
         <div className="pt-2">
           <a
-            href={buildWhatsAppUrl(kit.name)}
+            href={buildKitWhatsAppUrl(kit.name)}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Encomendar ${kit.name} pelo WhatsApp`}
